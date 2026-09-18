@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SmartExpense Dashboard</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+        SmartExpense
+    </div>
+
+    <nav>
+        <a th:href="@{/}">Dashboard</a>
+
+        <a th:href="@{/transactions}">
+            Transactions
+        </a>
+
+        <a th:href="@{/categories}">
+            Categories
+        </a>
+
+        <a th:href="@{/budgets}">
+            Budgets
+        </a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <div class="page-header">
+
+        <div>
+            <h1>Financial Dashboard</h1>
+
+            <p>
+                Overview for
+                <strong th:text="${currentMonth}">
+                    Current Month
+                </strong>
+            </p>
+        </div>
+
+        <a class="btn primary"
+           th:href="@{/transactions/new}">
+            + Add Transaction
+        </a>
+
+    </div>
+
+
+    <section class="summary-grid">
+
+        <div class="card summary-card">
+
+            <p class="card-label">
+                Total Income
+            </p>
+
+            <h2 class="income">
+                ₹
+                <span th:text="${totalIncome}">
+                    0.00
+                </span>
+            </h2>
+
+        </div>
+
+
+        <div class="card summary-card">
+
+            <p class="card-label">
+                Total Expenses
+            </p>
+
+            <h2 class="expense">
+                ₹
+                <span th:text="${totalExpense}">
+                    0.00
+                </span>
+            </h2>
+
+        </div>
+
+
+        <div class="card summary-card">
+
+            <p class="card-label">
+                Remaining Balance
+            </p>
+
+            <h2>
+                ₹
+                <span th:text="${balance}">
+                    0.00
+                </span>
+            </h2>
+
+        </div>
+
+    </section>
+
+
+    <section class="dashboard-grid">
+
+        <div class="card">
+
+            <div class="section-heading">
+
+                <h2>Recent Transactions</h2>
+
+                <a th:href="@{/transactions}">
+                    View All
+                </a>
+
+            </div>
+
+
+            <div th:if="${#lists.isEmpty(recentTransactions)}"
+                 class="empty-state">
+
+                No transactions have been added yet.
+
+            </div>
+
+
+            <div class="table-wrapper"
+                 th:unless="${#lists.isEmpty(recentTransactions)}">
+
+                <table>
+
+                    <thead>
+
+                    <tr>
+                        <th>Date</th>
+                        <th>Category</th>
+                        <th>Type</th>
+                        <th>Amount</th>
+                    </tr>
+
+                    </thead>
+
+
+                    <tbody>
+
+                    <tr th:each="transaction : ${recentTransactions}">
+
+                        <td th:text="${transaction.transactionDate}">
+                        </td>
+
+                        <td th:text="${transaction.category.name}">
+                        </td>
+
+                        <td>
+
+                            <span class="badge"
+                                  th:classappend="${transaction.type.name() == 'INCOME'} ? ' income-badge' : ' expense-badge'"
+                                  th:text="${transaction.type}">
+                            </span>
+
+                        </td>
+
+                        <td>
+                            ₹
+                            <span th:text="${transaction.amount}">
+                            </span>
+                        </td>
+
+                    </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2>Expense by Category</h2>
+
+
+            <div th:if="${#lists.isEmpty(categorySummary)}"
+                 class="empty-state">
+
+                Add expense transactions to see
+                category analysis.
+
+            </div>
+
+
+            <div th:each="item : ${categorySummary}"
+                 class="chart-item">
+
+                <div class="chart-label">
+
+                    <span th:text="${item.categoryName}">
+                        Category
+                    </span>
+
+                    <strong>
+                        ₹
+                        <span th:text="${item.total}">
+                            0
+                        </span>
+                    </strong>
+
+                </div>
+
+
+                <div class="bar-background">
+
+                    <div class="bar-fill"
+                         th:style="'width:' + ${item.percentage} + '%'">
+                    </div>
+
+                </div>
+
+                <small>
+                    <span th:text="${item.percentage}">
+                        0
+                    </span>%
+                </small>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    SmartExpense Personal Expense and
+    Budget Management System
+
+</footer>
+
+</body>
+
+</html>

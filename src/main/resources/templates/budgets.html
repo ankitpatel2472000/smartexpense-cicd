@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Budgets - SmartExpense</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+        SmartExpense
+    </div>
+
+    <nav>
+
+        <a th:href="@{/}">
+            Dashboard
+        </a>
+
+        <a th:href="@{/transactions}">
+            Transactions
+        </a>
+
+        <a th:href="@{/categories}">
+            Categories
+        </a>
+
+        <a th:href="@{/budgets}">
+            Budgets
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>Budgets</h1>
+
+            <p>
+                Set monthly spending budgets
+                for expense categories.
+            </p>
+
+        </div>
+
+        <a class="btn primary"
+           th:href="@{/budgets/new}">
+
+            + Add Budget
+
+        </a>
+
+    </div>
+
+
+    <div class="card">
+
+        <div th:if="${#lists.isEmpty(budgets)}"
+             class="empty-state">
+
+            No budgets have been created.
+
+        </div>
+
+
+        <div class="table-wrapper"
+             th:unless="${#lists.isEmpty(budgets)}">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Category</th>
+
+                    <th>Month</th>
+
+                    <th>Year</th>
+
+                    <th>Budget Amount</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                <tr th:each="budget : ${budgets}">
+
+                    <td th:text="${budget.id}">
+                    </td>
+
+                    <td th:text="${budget.category.name}">
+                    </td>
+
+                    <td th:text="${budget.month}">
+                    </td>
+
+                    <td th:text="${budget.year}">
+                    </td>
+
+                    <td>
+
+                        ₹
+                        <span th:text="${budget.amount}">
+                        </span>
+
+                    </td>
+
+                    <td class="actions">
+
+                        <a class="btn small"
+                           th:href="@{/budgets/edit/{id}(id=${budget.id})}">
+
+                            Edit
+
+                        </a>
+
+                        <a class="btn small danger"
+                           th:href="@{/budgets/delete/{id}(id=${budget.id})}"
+                           onclick="return confirm('Delete this budget?');">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

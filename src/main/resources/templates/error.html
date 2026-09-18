@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Error - SmartExpense</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+        SmartExpense
+    </div>
+
+</header>
+
+
+<main class="container narrow">
+
+    <div class="card error-page">
+
+        <h1 th:text="${errorTitle}">
+            Error
+        </h1>
+
+        <p th:text="${errorMessage}">
+            Something went wrong.
+        </p>
+
+        <a class="btn primary"
+           th:href="@{/}">
+
+            Return to Dashboard
+
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

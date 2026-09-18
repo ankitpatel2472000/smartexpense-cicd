@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>Categories - SmartExpense</title>
+
+    <link rel="stylesheet"
+          th:href="@{/css/style.css}">
+
+</head>
+
+<body>
+
+<header class="topbar">
+
+    <div class="brand">
+        SmartExpense
+    </div>
+
+    <nav>
+
+        <a th:href="@{/}">
+            Dashboard
+        </a>
+
+        <a th:href="@{/transactions}">
+            Transactions
+        </a>
+
+        <a th:href="@{/categories}">
+            Categories
+        </a>
+
+        <a th:href="@{/budgets}">
+            Budgets
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main class="container">
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>Categories</h1>
+
+            <p>
+                Manage income and expense categories.
+            </p>
+
+        </div>
+
+        <a class="btn primary"
+           th:href="@{/categories/new}">
+            + Add Category
+        </a>
+
+    </div>
+
+
+    <div class="alert error"
+         th:if="${errorMessage}"
+         th:text="${errorMessage}">
+    </div>
+
+
+    <div class="card">
+
+        <div th:if="${#lists.isEmpty(categories)}"
+             class="empty-state">
+
+            No categories available.
+            Add your first category.
+
+        </div>
+
+
+        <div class="table-wrapper"
+             th:unless="${#lists.isEmpty(categories)}">
+
+            <table>
+
+                <thead>
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Name</th>
+
+                    <th>Description</th>
+
+                    <th>Actions</th>
+
+                </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                <tr th:each="category : ${categories}">
+
+                    <td th:text="${category.id}">
+                    </td>
+
+                    <td th:text="${category.name}">
+                    </td>
+
+                    <td th:text="${category.description}">
+                    </td>
+
+                    <td class="actions">
+
+                        <a class="btn small"
+                           th:href="@{/categories/edit/{id}(id=${category.id})}">
+
+                            Edit
+
+                        </a>
+
+                        <a class="btn small danger"
+                           th:href="@{/categories/delete/{id}(id=${category.id})}"
+                           onclick="return confirm('Delete this category?');">
+
+                            Delete
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>
