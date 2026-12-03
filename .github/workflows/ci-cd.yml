@@ -1,4 +1,4 @@
-name: SmartExpense CI/CD Pipeline
+﻿name: SmartExpense CI/CD Pipeline
 
 on:
   push:
