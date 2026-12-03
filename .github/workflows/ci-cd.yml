@@ -44,7 +44,9 @@ jobs:
     name: CD - Deploy Container to Self-Hosted Server
     needs: build-and-push
     runs-on: self-hosted
-    shell: powershell
+    defaults:
+      run:
+        shell: powershell
 
     steps:
       - name: Log in to Docker Hub
