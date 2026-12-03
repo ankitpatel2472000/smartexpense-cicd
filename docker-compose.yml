@@ -1,0 +1,13 @@
+services:
+  smartexpense-app:
+    image: ${DOCKER_USERNAME:-local}/smartexpense:latest
+    build: .
+    container_name: smartexpense-container
+    ports:
+      - "8081:8080"
+    volumes:
+      - smartexpense_h2_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  smartexpense_h2_data:
