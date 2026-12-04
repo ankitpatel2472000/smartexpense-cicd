@@ -58,4 +58,11 @@ jobs:
           if (docker ps -aq -f "name=^smartexpense-container$") {
             docker rm -f smartexpense-container
           }
-          docker run -d --name smartexpense-container -p 8081:8080 -v smartexpense_h2_data:/app/data --restart unless-stopped ${{ secrets.DOCKER_USERNAME }}/smartexpense:latest
+          docker run -d --name smartexpense-container -p 8081:8080 `
+            -v smartexpense_h2_data:/app/data `
+            -e SPRING_DATASOURCE_URL="jdbc:h2:file:/app/data/smartexpense;DB_CLOSE_DELAY=-1;MODE=MSSQLServer" `
+            -e SPRING_DATASOURCE_DRIVER_CLASS_NAME="org.h2.Driver" `
+            -e SPRING_DATASOURCE_USERNAME="sa" `
+            -e SPRING_DATASOURCE_PASSWORD="" `
+            -e SPRING_JPA_HIBERNATE_DDL_AUTO="update" `
+            --restart unless-stopped ${{ secrets.DOCKER_USERNAME }}/smartexpense:latest
